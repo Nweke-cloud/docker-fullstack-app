@@ -1,0 +1,18 @@
+services:
+  api:
+    build: ./my-api
+    image: my-api:local
+    container_name: api
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./my-frontend
+    image: my-frontend:local
+    container_name: frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped

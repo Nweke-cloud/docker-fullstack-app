@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Full Stack Docker App</title>
+</head>
+<body>
+    <h1>My Docker App</h1>
+
+    <button onclick="fetchMessage()">Get Message from API</button>
+    <p id="response"></p>
+
+    <script>
+        function fetchMessage() {
+            fetch('http://api:5000/api/message')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('response').innerText = data.message;
+                });
+        }
+    </script>
+</body>
+</html>
